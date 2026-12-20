@@ -1,11 +1,21 @@
-# Readily — Compliance Review Workspace
-
-**Turn an audit PDF and your policies into evidence-linked answers for analyst review.**
+<div align="center">
+  <img src="docs/assets/readily-logo.svg" width="80" height="80" alt="Readily project mark">
+  <h1>Readily</h1>
+  <p><strong>Turn audit questions and policies into evidence-linked answers for analyst review.</strong></p>
+  <p><a href="#demo">Watch the demo</a> · <a href="#run-locally">Run locally</a> · <a href="#api">API</a> · <a href="#deployment">Deployment</a></p>
+</div>
 
 Readily extracts questions, retrieves policy passages, drafts preliminary Yes/No answers,
-and exports a review-ready CSV with citations and review state.
+and exports a review-ready CSV with citations and review state. The [v1 API](docs/openapi.v1.yaml)
+supports versioned policy uploads, evidence citations and review records for integrations.
 
-[Workflow](#workflow) · [Run locally](#run-locally) · [Configuration](#configuration) · [API](#api) · [Deployment](#deployment)
+## Demo
+
+[![Watch the 65-second Readily v1 API walkthrough](docs/assets/readily-demo-poster.png)](docs/assets/readily-demo.mp4?raw=true)
+
+This animated walkthrough uses results from a local v1 API run with a synthetic policy. Follow the
+upload, assessment, original PDF citation, exception review and a policy update. The
+[TypeScript example](examples/readily-v1/README.md) shows how to run the API workflow yourself.
 
 ## Workflow
 
@@ -83,6 +93,9 @@ Online requests query the ingested library and can combine it with uploaded poli
 | `GET /api/policy-library` | Read persistent-library metadata |
 | `POST /api/evaluate` | Evaluate reviewed questions against selected evidence |
 | `POST /api/evaluate-one` | Re-run a single edited question |
+
+For third-party integrations using `/api/v1`, see the [OpenAPI contract](docs/openapi.v1.yaml),
+[TypeScript example](examples/readily-v1/README.md) and [v1 release guide](docs/READILY_V1_RELEASE.md).
 
 ## Data and access
 
