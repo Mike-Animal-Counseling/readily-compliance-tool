@@ -5,19 +5,24 @@
   <p><a href="#demo">Watch the demo</a> · <a href="#run-locally">Run locally</a> · <a href="#api">API</a> · <a href="#deployment">Deployment</a></p>
 </div>
 
+## Demo
+
+<a href="docs/assets/readily-demo.mp4?raw=true">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readily-demo-poster.png">
+    <img src="docs/assets/readily-demo-preview.webp" alt="Short Readily demo showing a policy upload, its PDF citation, a table exception in review, and the original wording after a policy update">
+  </picture>
+</a>
+
+The preview shows results from a local v1 API run with a synthetic policy.
+[Download the full 65-second walkthrough (MP4)](docs/assets/readily-demo.mp4?raw=true) or
+[run the TypeScript example](examples/readily-v1/README.md).
+
+## Workflow
+
 Readily extracts questions, retrieves policy passages, drafts preliminary Yes/No answers,
 and exports a review-ready CSV with citations and review state. The [v1 API](docs/openapi.v1.yaml)
 supports versioned policy uploads, evidence citations and review records for integrations.
-
-## Demo
-
-[![Watch the 65-second Readily v1 API walkthrough](docs/assets/readily-demo-poster.png)](docs/assets/readily-demo.mp4?raw=true)
-
-This animated walkthrough uses results from a local v1 API run with a synthetic policy. Follow the
-upload, assessment, original PDF citation, exception review and a policy update. The
-[TypeScript example](examples/readily-v1/README.md) shows how to run the API workflow yourself.
-
-## Workflow
 
 1. **Extract** — upload an audit PDF and get an editable question set.
 2. **Select evidence** — upload policy PDFs or use the pre-ingested library.
